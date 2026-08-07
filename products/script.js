@@ -30,8 +30,23 @@ const PRODUCTS = {
     { id: 's2', name: 'Omega-3 Fish Oil 60 Caps', cat: 'Fatty Acids', catKey: 'supplements', price: 640, mrp: 720, img: 'img/Omegas.jpg' },
     { id: 's3', name: 'Vitamin D3 1000IU', cat: 'Bone Health', catKey: 'supplements', price: 320, mrp: null, img: 'img/Vitamin.jpg' },
     { id: 's4', name: 'Zinc + Vitamin C Tab', cat: 'Immunity', catKey: 'supplements', price: 210, mrp: 250, img: 'img/Zinc.jpg' },
-    { id: 's5', name: 'Collagen Peptide Sachets', cat: "Women's Care", catKey: 'women', price: 1450, mrp: 1600, img: 'img/Collagens.jpg' },
-    { id: 's6', name: 'Baby Gripe Water 100ml', cat: 'Baby Care', catKey: 'baby', price: 130, mrp: null, img: 'img/BabyGripeWater100ml.jpg' },
+    { id: 's5', name: 'Collagen Peptide Sachets', cat: "Women's Care", catKey: 'supplements,women', price: 1450, mrp: 1600, img: 'img/Collagens.jpg' }, 
+    { id: 's6', name: 'Baby Gripe Water 100ml', cat: 'Baby Care', catKey: 'supplements,baby', price: 130, mrp: null, img: 'img/BabyGripeWater100ml.jpg' },
+  ],
+  skincare: [
+    // এখানে সবগুলোর catKey-তে 'women' যোগ করা হয়েছে
+    { id: 'sc1', name: 'Cetaphil Gentle Skin Cleanser 125ml', cat: 'Face Wash', catKey: 'skincare,women', price: 950, mrp: 1050, img: 'img/cetaphil.jpg' },
+    { id: 'sc2', name: 'Elovera Moisturizing Cream 50gm', cat: 'Moisturizer', catKey: 'skincare,women', price: 350, mrp: 380, img: 'img/elovera.jpg' },
+    { id: 'sc3', name: 'Sun-X Sunscreen Gel SPF 50', cat: 'Sun Protection', catKey: 'skincare,women', price: 450, mrp: 500, img: 'img/sun.jpg' },
+    { id: 'sc4', name: 'Caladryl Skin Soothing Lotion 100ml', cat: 'Soothing Lotion', catKey: 'skincare,women', price: 120, mrp: null, img: 'img/Caladryll.jpg' },
+    { id: 'sc5', name: 'Clinac Anti-Acne Gel 10gm', cat: 'Acne Treatment', catKey: 'skincare,women', price: 110, mrp: null, img: 'img/clinac.jpg' },
+    { id: 'sc6', name: 'Fungidal Cream 15gm', cat: 'Anti-Fungal', catKey: 'skincare,women', price: 65, mrp: 75, img: 'img/Fungidal HC Image.jpg' },
+    { id: 'sc7', name: 'Betnovate-N Cream 30gm', cat: 'Topical Steroid', catKey: 'skincare,women', price: 80, mrp: 90, img: 'img/betnovate-n-cream-25gm-65b3d6b04ba1e-2025-07-05-6868cba2921ec.png' },
+    { id: 'sc8', name: 'CeraVe Moisturizing Cream 50ml', cat: 'Moisturizer', catKey: 'skincare,women', price: 1250, mrp: 1400, img: 'img/793957fff87f2469caca22ad4e707e8c.jpg' }, 
+    { id: 'sc9', name: 'Acnemix Gel 15gm', cat: 'Acne Treatment', catKey: 'skincare,women', price: 180, mrp: 200, img: 'img/images (1).jpg' },
+    { id: 'sc10', name: 'E-Cap 400 IU (Skin & Hair)', cat: 'Vitamin', catKey: 'skincare,women', price: 150, mrp: null, img: 'img/eyJid.jpg' }, 
+    { id: 'sc11', name: 'Ketocon 2% Cream 15gm', cat: 'Anti-Fungal', catKey: 'skincare,women', price: 90, mrp: 100, img: 'img/IMG-20231211-WA0132.jpg' },
+    { id: 'sc12', name: 'Sudocrem Healing Cream 60gm', cat: 'Healing Cream', catKey: 'skincare,women,baby', price: 550, mrp: 600, img: 'img/images (2).jpg' } 
   ],
 };
 
@@ -100,12 +115,13 @@ function cardHTML(product) {
 
 function renderGrid(containerId, products) {
   const el = document.getElementById(containerId);
-  el.innerHTML = products.map(cardHTML).join('');
+  if(el) el.innerHTML = products.map(cardHTML).join('');
 }
 
 renderGrid('hotDealsGrid', PRODUCTS.hotDeals);
 renderGrid('prescriptionGrid', PRODUCTS.prescription);
 renderGrid('supplementsGrid', PRODUCTS.supplements);
+renderGrid('skincareGrid', PRODUCTS.skincare);
 
 // ---------- Add to cart: fly animation ----------
 
@@ -186,7 +202,8 @@ categoryList.addEventListener('click', (e) => {
     const cards = section.querySelectorAll('.product-card');
     let visibleCount = 0;
     cards.forEach((card) => {
-      const match = card.dataset.cat === cat;
+      // এই লাইনটিতে পরিবর্তন করা হয়েছে যেন একাধিক ক্যাটাগরি সাপোর্ট করে
+      const match = card.dataset.cat.split(',').includes(cat);
       card.style.display = match ? '' : 'none';
       if (match) visibleCount += 1;
     });
